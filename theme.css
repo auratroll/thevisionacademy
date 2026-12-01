@@ -12,11 +12,62 @@
 
 html { scroll-behavior: smooth; }
 
-body {
-  font-family: 'Poppins', system-ui, sans-serif !important;
-  background: #FBF8F1;
-  -webkit-font-smoothing: antialiased;
+/* ---------- Typography ----------
+   Headings: Source Serif 4 (academic, crest-like, very readable)
+   Body/UI : Source Sans 3 (clean, professional, great on mobile)
+   ------------------------------------------------------------- */
+:root {
+  --va-font-body: 'Source Sans 3', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --va-font-head: 'Source Serif 4', Georgia, 'Times New Roman', serif;
 }
+
+body {
+  font-family: var(--va-font-body) !important;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  background: #FBF8F1;
+  color: #1E2433;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: "kern", "liga";
+}
+
+/* Headings in serif; no forced CAPS, calmer weight */
+:where(h1, h2, h3, h4):not([style]):not([dir]):not(.urdu-text) {
+  font-family: var(--va-font-head) !important;
+  font-weight: 700 !important;
+  text-transform: none !important;
+  letter-spacing: -0.012em !important;
+  line-height: 1.2;
+  font-optical-sizing: auto;
+}
+:where(h3, h4):not([style]):not([dir]):not(.urdu-text) { font-weight: 600 !important; }
+
+/* Footer column titles stay small and quiet */
+footer h4 { font-size: 1.05rem !important; letter-spacing: 0 !important; }
+
+/* Brand name in header & footer uses the serif, like the crest */
+header a > span, .header-logo-text, footer span.text-2xl, footer span.text-3xl {
+  font-family: var(--va-font-head) !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.005em !important;
+  text-transform: none !important;
+}
+
+/* Heavy 800/900 weights look shouty in a text face: cap them at bold */
+.font-extrabold, .font-black { font-weight: 700 !important; }
+
+/* Paragraph comfort */
+p { line-height: 1.65; }
+
+/* Numbers in results & tests line up */
+table, .tabular, [id*="score"], [id*="timer"] { font-variant-numeric: tabular-nums; }
+
+/* Buttons & inputs inherit the body face */
+button, input, select, textarea { font-family: var(--va-font-body) !important; }
+
+/* Urdu stays in Nastaliq */
+.urdu-text, .urdu-text * { font-family: 'Noto Nastaliq Urdu', serif !important; }
 
 /* Header: premium navy bar with gold underline */
 header.sticky, header.w-full {
