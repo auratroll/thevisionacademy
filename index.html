@@ -3,7 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>The Vision Academy</title>
+  <title>The Vision Academy | Target Papers, Notes &amp; Past Papers – Karachi</title>
+  <meta name="description" content="The Vision Academy – free Target Papers, Class Notes, 10 Years Past Papers, Online MCQ Tests and latest BIEK board news for Class 9, 10, 11 &amp; 12 students in Karachi, Sindh.">
+  <link rel="canonical" href="https://www.thevisionacademy.site/">
+  <meta name="robots" content="index, follow">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="The Vision Academy">
+  <meta property="og:title" content="The Vision Academy | Target Papers, Notes &amp; Past Papers – Karachi">
+  <meta property="og:description" content="The Vision Academy – free Target Papers, Class Notes, 10 Years Past Papers, Online MCQ Tests and latest BIEK board news for Class 9, 10, 11 &amp; 12 students in Karachi, Sindh.">
+  <meta property="og:url" content="https://www.thevisionacademy.site/">
+  <meta property="og:image" content="https://www.thevisionacademy.site/logo.png">
+  <meta name="twitter:card" content="summary">
+  <link rel="apple-touch-icon" href="favicon.png">
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="style.css">
@@ -53,6 +64,33 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="theme.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "EducationalOrganization",
+        "@id": "https://www.thevisionacademy.site/#organization",
+        "name": "The Vision Academy",
+        "slogan": "Learn Today, Lead Tomorrow",
+        "url": "https://www.thevisionacademy.site/",
+        "logo": "https://www.thevisionacademy.site/logo.png",
+        "email": "thevisionacademy6@gmail.com",
+        "description": "Student-first educational portal providing target papers, notes, past papers, online MCQ tests, results and board news for Class 9 to 12 students in Karachi, Sindh, Pakistan.",
+        "address": { "@type": "PostalAddress", "addressLocality": "Karachi", "addressRegion": "Sindh", "addressCountry": "PK" },
+        "sameAs": ["https://whatsapp.com/channel/0029Vam5DGJBPzjSPNeP7N1s"]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://www.thevisionacademy.site/#website",
+        "name": "The Vision Academy",
+        "alternateName": "Vision Academy Karachi",
+        "url": "https://www.thevisionacademy.site/",
+        "publisher": { "@id": "https://www.thevisionacademy.site/#organization" }
+      }
+    ]
+  }
+  </script>
 </head>
 <body class="bg-white text-slate-800 min-h-screen flex flex-col justify-between overflow-x-hidden" style="font-family: 'Poppins', system-ui, sans-serif;">
 
@@ -77,11 +115,7 @@
 
   <!-- Red Maintenance Screen Overlay -->
   <div id="maintenance-screen" class="hidden fixed inset-0 bg-red-600 text-white z-[9999] flex flex-col items-center justify-center text-center p-6">
-    <div class="max-w-md">
-      <div class="text-6xl mb-4">⚙️</div>
-      <h1 class="text-3xl font-extrabold mb-3 tracking-wide uppercase">WEBSITE UNDER MAINTENANCE</h1>
-      <p class="text-xl font-medium opacity-90">WE WILL BE BACK SOON</p>
-    </div>
+    <div class="max-w-md" id="maintenance-content"></div>
   </div>
 
   <!-- Navigation Bar (Mobile Layout Fixed) -->
@@ -400,8 +434,8 @@
         <div>
           <h4 class="text-lg font-extrabold text-white mb-4 border-b border-[#D4AF37]/30 pb-2 uppercase tracking-wide">Connect With Us</h4>
           <div class="flex flex-col gap-3 text-sm font-bold mb-5">
-            <a href="mailto:info@gumnaameducation.com" class="hover:text-[#D4AF37] transition-colors flex items-center gap-2">
-              <i class="fa-solid fa-envelope text-[#D4AF37]"></i> info@gumnaameducation.com
+            <a href="mailto:thevisionacademy6@gmail.com" class="hover:text-[#D4AF37] transition-colors flex items-center gap-2">
+              <i class="fa-solid fa-envelope text-[#D4AF37]"></i> thevisionacademy6@gmail.com
             </a>
             <span class="flex items-center gap-2">
               <i class="fa-solid fa-location-dot text-[#D4AF37]"></i> Karachi, Sindh, Pakistan
@@ -464,6 +498,7 @@
 
     onSnapshot(doc(db, "settings", "site_config"), (docSnap) => {
       if (docSnap.exists() && docSnap.data().maintenance) {
+        document.getElementById('maintenance-content').innerHTML = '<div class="text-6xl mb-4">⚙️</div><div class="text-3xl font-extrabold mb-3 tracking-wide uppercase">WEBSITE UNDER MAINTENANCE</div><p class="text-xl font-medium opacity-90">WE WILL BE BACK SOON</p>';
         maintenanceScreen.classList.remove('hidden');
         document.body.style.overflow = 'hidden';
       } else {
