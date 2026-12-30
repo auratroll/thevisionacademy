@@ -310,6 +310,14 @@
     .result-box[hidden], .group-summary[hidden] { display:none !important; }
     .result-box:not([hidden]) { display:block; }
     @media(max-width:380px) { .portal-card{padding:28px 15px;} .result-box{padding:12px;} .metric strong{font-size:20px;} .grade-table{font-size:11px;} }
+    .result-topline { display:flex; justify-content:space-between; align-items:flex-start; gap:10px; padding:3px 0 13px; border-bottom:1px solid #e2e8f0; }
+    .result-top-roll,.result-top-rank { min-width:0; }
+    .result-top-rank { text-align:right; }
+    .result-topline span { display:block; color:#64748b; font-size:11px; font-weight:800; text-transform:uppercase; line-height:1.35; margin-bottom:4px; }
+    .result-topline strong { display:block; color:var(--main-dark); font-size:23px; font-weight:900; line-height:1.15; }
+    .result-top-rank strong { color:#0284c7; }
+    .result-top-rank small { font-size:13px; color:#64748b; font-weight:700; white-space:nowrap; }
+    @media(max-width:380px) { .result-topline strong{font-size:20px;} .result-topline span{font-size:10px;} .result-top-rank small{font-size:11px;} }
   </style>
   <link rel="icon" type="image/png" href="favicon.png">
   <meta name="theme-color" content="#0B1A3A">
@@ -616,7 +624,13 @@
       resultContent.innerHTML = `
         <h2 class="result-heading pass"><i class="fa-solid fa-circle-check"></i> Result Found — Passed</h2>
         <div class="result-sheet">
-          <div class="result-field"><span>Roll Number</span><strong>${roll}</strong></div>
+          <div class="result-topline">
+            <div class="result-top-roll"><span>Roll Number</span><strong>${roll}</strong></div>
+            <div class="result-top-rank">
+              <span>Karachi Rank (Group)*</span>
+              <strong>${rank ? '#'+rank.rank.toLocaleString('en-US') : 'N/A'}${rank ? '<small> / '+rank.total.toLocaleString('en-US')+'</small>' : ''}</strong>
+            </div>
+          </div>
           <div class="result-field"><span>Group</span><strong>${group.label}</strong></div>
           <div class="result-field"><span>Examination</span><strong>HSC Part II Supplementary 2026</strong></div>
           <div class="result-field"><span>Result Status</span><strong class="grade-pass">PASS</strong></div>
@@ -626,10 +640,9 @@
             <div class="metric"><span>Percentage</span><strong>${record.percentage.toFixed(2)}%</strong></div>
             <div class="metric"><span>Gazette Grade</span><strong class="grade-pass">${record.grade}</strong></div>
           </div>
-          <div class="result-field"><span>Group Rank*</span><strong>${rank ? '#'+rank.rank.toLocaleString('en-US')+' / '+rank.total.toLocaleString('en-US') : 'Not applicable'}</strong></div>
           <div class="result-field"><span>Listed Successful Candidates</span><strong>${Object.keys(group.records).length.toLocaleString('en-US')}</strong></div>
           ${note}
-          <p class="disclaimer">*Calculated from full-aggregate passing records in the selected group only; not an official Board rank. Ties share the same rank.</p>
+          <p class="disclaimer">*Estimated Karachi rank among full-aggregate passing candidates listed in this selected group’s supplementary gazette only. Tied marks share the same rank. This is not an official BIEK position or a rank across all examinations.</p>
         </div>`;
     });
 
